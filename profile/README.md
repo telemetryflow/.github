@@ -404,7 +404,7 @@ flowchart TB
     end
 
     subgraph Collection["Collection Layer"]
-        AGENT["TFO Agent v1.3.7<br/>Node Exporter + K8s<br/>+ cAdvisor + DB + eBPF"]
+        AGENT["TFO Agent v1.3.8<br/>Node Exporter + K8s<br/>+ cAdvisor + DB + eBPF"]
         TFOC["TFO Collector v1.4.0<br/>OCB Native<br/>v1/v2 Endpoints"]
     end
 
@@ -617,11 +617,11 @@ sequenceDiagram
 
 ## Infrastructure Monitoring
 
-### TFO Agent v1.3.7 — One-For-All Collector
+### TFO Agent v1.3.8 — One-For-All Collector
 
 The TFO Agent is a Go-based agent that replaces multiple traditional monitoring tools.
 
-**New in v1.3.6/1.3.7:** deployment reporting (`tfo-agent deploy`), a local RUM ingestion edge (`tfo-agent rum-proxy`), and PostgreSQL 14→18 compatibility across the DB collectors (PostgreSQL/MySQL/MSSQL/MongoDB/TimescaleDB).
+**New in v1.3.8:** deployment reporting (`tfo-agent deploy`), a local RUM ingestion edge (`tfo-agent rum-proxy`), a redacted diagnostic bundle (**TFO-Agent Flare v1.3.8** — `tfo-agent flare` captures config, recent logs, pprof, and health, with auto-flare on crash), and PostgreSQL 14→18 compatibility across the DB collectors (PostgreSQL/MySQL/MSSQL/MongoDB/TimescaleDB).
 
 ```mermaid
 graph TB
@@ -634,7 +634,7 @@ graph TB
         CAD["cAdvisor"]
     end
 
-    subgraph Agent["TFO Agent v1.3.7 (Go 1.26)"]
+    subgraph Agent["TFO Agent v1.3.8 (Go 1.26)"]
         NE_MOD["Node Exporter Module<br/>CPU, Memory, DiskIO,<br/>Filesystem, Network, Load"]
         K8S_MOD["Kubernetes Module<br/>Nodes, Pods, Deployments,<br/>Services, HPA, PDB, Events"]
         CAD_MOD["cAdvisor Module<br/>Container CPU, Memory,<br/>Network, Filesystem"]
@@ -957,9 +957,9 @@ graph TB
     end
 
     subgraph Agent["Agent & Collector"]
-        GOAGENT["Go 1.26<br/>TFO Agent v1.3.7"]
+        GOAGENT["Go 1.26<br/>TFO Agent v1.3.8"]
         GOCOL["Go 1.26<br/>TFO Collector v1.4.0 (OCB)"]
-        OTEL_SDK["OpenTelemetry SDK<br/>SDK v1.47.0 / Core v1.71.0"]
+        OTEL_SDK["OpenTelemetry SDK<br/>SDK v1.48.0 / Core v1.71.0"]
     end
 
     subgraph Infra["Infrastructure"]
@@ -1162,7 +1162,7 @@ graph LR
 
     subgraph Mon["Monitoring Profile"]
         COL_SVC["TFO Collector v1.4.0<br/>:4317 / :4318"]
-        AGT_SVC["TFO Agent v1.3.7<br/>Daemon"]
+        AGT_SVC["TFO Agent v1.3.8<br/>Daemon"]
         JAEGER["Jaeger<br/>:16686"]
     end
 
